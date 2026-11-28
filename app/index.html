@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridayFinds — 65 Black Friday &amp; Cyber Monday deals checked · 8 stores</title>
+<meta name="description" content="FridayFinds: 65 real Black Friday and Cyber Monday deals, price-checked 28 November 2026 at 8 stores, with honest verdicts and price history.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 8 8 15 1 8Z' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="#ffb020"/></svg>FridayFinds</span>
+    <span class="tagline">65 Black Friday &amp; Cyber Monday deals checked · 8 stores</span>
+  </div>
+  <div class="stats" id="stats">
+    <span><b id="stat-deals">65</b> verified deals</span>
+    <span><b>8</b> stores</span>
+    <span><b id="stat-low">26</b> new lows</span>
+    <span class="warn"><b id="stat-bad">6</b> inflated — flagged</span>
+  </div>
+</header>
+<div class="trust">Every price read at the named store or a tracker that names it · Checked <b>28 Nov 2026, 01:30 UTC</b> · No sponsored placement · Prices change fast — verify at checkout</div>
+
+<section class="controls" id="controls">
+  <div class="row row1">
+    <input id="q" type="search" placeholder="Search deals…" aria-label="Search deals">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="store" aria-label="Store"><option value="">All stores</option></select>
+    <select id="disc" aria-label="Discount"><option value="">Any discount</option><option value="20">20%+ off list</option><option value="30">30%+ off list</option><option value="40">40%+ off list</option><option value="50">50%+ off list</option></select>
+    <select id="budget" aria-label="Max budget"><option value="">Any budget</option><option value="50">Under $50</option><option value="150">Under $150</option><option value="500">Under $500</option></select>
+    <select id="sort" aria-label="Sort"><option value="featured">Sort: featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="disc">Biggest % off</option><option value="save">Biggest $ saved</option></select>
+    <button id="viewBtn" class="btn" type="button" title="Switch to ledger table">Table</button>
+    <button id="filterBtn" class="btn filter-toggle" type="button" aria-expanded="false">Filters <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="row row2" id="pills">
+    <button class="pill on" data-chip="all" type="button">All</button>
+    <button class="pill" data-chip="new-low" type="button">New lows</button>
+    <button class="pill" data-chip="multi" type="button">Multi-store</button>
+    <button class="pill" data-chip="cyber" type="button">Cyber Monday</button>
+    <button class="pill" data-chip="under100" type="button">Under $100</button>
+    <button class="pill" data-chip="inflated" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 23 21H1Z" fill="currentColor"/><path d="M11 8h2v6.5h-2zM11 16.8h2V19h-2z" fill="#fff"/></svg> Inflated — skip</button>
+    <span class="spacer"></span>
+    <label class="chk"><input type="checkbox" id="hideBad"> Hide inflated</label>
+    <label class="chk"><input type="checkbox" id="hideRoutine"> Hide routine</label>
+    <button id="shortBtn" class="btn short" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17.2l-5.7 3.1 1.1-6.4L2.7 9.4l6.5-.9Z" fill="currentColor"/></svg> Shortlist (<span id="shortCount">0</span>) · save <span id="shortSave">$0</span></button>
+    <button id="clearBtn" class="btn" type="button">Clear filters</button>
+  </div>
+</section>
+
+<main>
+  <div class="resultline"><span id="count"></span><span id="activeFilters"></span></div>
+  <div id="grid" class="grid"></div>
+  <div id="tableWrap" class="tablewrap" hidden>
+    <table id="ledger">
+      <thead><tr><th>Deal</th><th>Store</th><th>Sale</th><th>List</th><th>90-day avg</th><th>All-time low</th><th>Off list</th><th>Off 90-day</th><th>Verdict</th><th>Link</th><th></th></tr></thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="empty" hidden>No deals match. Clear the search or a filter.</p>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<footer>
+  <p><b>How we check.</b> Every price on this page was read on 28 November 2026 (01:30 UTC) at the store named on the card or in a tracker that names that store (Keepa / CamelCamelCamel / Slickdeals / MacRumors / 9to5Toys / Tom's Guide). The deals pictured in our screenshots were live-verified at the store on 28 Nov; the other prices were read from the named store or tracker at that same check time. Verdicts: <b>NEW LOW</b> is a fresh, deep cut to the all-time low (40%+ off list and 15%+ below the 90-day average); <b>Strong deal</b> is a real cut that is not a fresh low; <b>Routine sale</b> is a small cut, or a price already seen earlier in the sale; <b>Inflated</b> means the price is above its honest value — skip it. “90-day avg” is the average street price over the 90 days before 28 Nov 2026; “all-time low” is the lowest price the trackers reported. Store links open that product's own page at the store where we verified one; most other links open the store's search for that exact product, so always confirm the price at checkout. FridayFinds is an independent finder, not affiliated with any store.</p>
+  <p class="fine">65 deals · 8 stores · All prices in USD · Checked 28 November 2026 · FridayFinds</p>
+</footer>
+</body>
+</html>
